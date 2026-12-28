@@ -1,4 +1,4 @@
-def parse_input(line1 = "", line2 = ""):
+def parse_input(line1, line2):
     if type(line1) != str or type(line2) != str:
         return None
     #-----------cleaning inputs
