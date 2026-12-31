@@ -1,4 +1,5 @@
 from codon_map import CODON_MAP
+# Module 1:
 def parse_input(line1, line2):
     if type(line1) != str or type(line2) != str:
         return None
@@ -16,7 +17,8 @@ def parse_input(line1, line2):
     id = id.replace(">", "")    
     parsed_data = {"id": id, "sequence": sequence}
     return parsed_data
-    
+
+# Module 2:
 def Reverse_complement(forward):
     reverse_complement = forward
     char_list = []
@@ -36,6 +38,7 @@ def Reverse_complement(forward):
     
     return complement_data
 
+# Module 3:
 def find_orfs(complement_data):
     results = []
 
@@ -125,7 +128,14 @@ print("enter an id. . .")
 line1 = input()
 print("enter a sequence. . .")
 line2 = input()
+
 data = parse_input(line1, line2)
 #print(data)
 complement_data = Reverse_complement(data["sequence"])
 #print(complement_data)
+proteins = find_orfs(complement_data)
+#print(proteins)
+proteins = calculate_weights(proteins)
+#print(proteins)
+accepted_proteins = filter_and_annotate(proteins)
+#print(accepted_proteins)
