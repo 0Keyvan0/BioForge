@@ -134,7 +134,7 @@ while sequence != "":
     sequence = input()
 
 data = parse_input(line1, line2)
-print(data)
+#print(data)
 complement_data = Reverse_complement(data["sequence"])
 #print(complement_data)
 proteins = find_orfs(complement_data)
