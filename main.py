@@ -127,10 +127,14 @@ def filter_and_annotate(proteins):
 print("enter an id. . .")
 line1 = input()
 print("enter a sequence. . .")
-line2 = input()
+line2 = ""
+sequence = input()
+while sequence != "":
+    line2 += sequence
+    sequence = input()
 
 data = parse_input(line1, line2)
-#print(data)
+print(data)
 complement_data = Reverse_complement(data["sequence"])
 #print(complement_data)
 proteins = find_orfs(complement_data)
