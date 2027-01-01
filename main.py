@@ -1,3 +1,4 @@
+
 from codon_map import CODON_MAP
 # Module 1:
 def parse_input(line1, line2):
@@ -122,7 +123,32 @@ def filter_and_annotate(proteins):
             accepted.append(protein)
 
     return accepted
+  
+  
+#module 6:generate_report
+def generate_report(proteins):
+    if not proteins:
+        return "No valid proteins found."
 
+    remaining = list(proteins)  
+    lines = [
+        "======= BioForge Analysis Report =======",
+        "ID | Length | MW (kDa) | Strand",
+    ]
+
+    while remaining:
+        heaviest = remaining[0]
+        for protein in remaining[1:]:
+            if protein["mw"] > heaviest["mw"]:  
+                heaviest = protein
+
+        kda = heaviest["mw"] / 1000
+        lines.append(
+            f"{heaviest['protein_id']} | {heaviest['length']} | {kda:.2f} | {heaviest['strand']}"
+        )
+        remaining.remove(heaviest)
+
+    return "\n".join(lines)
 
 print("enter an id. . .")
 line1 = input()
@@ -144,5 +170,7 @@ if data != None:
     #print(proteins)
     accepted_proteins = filter_and_annotate(proteins)
     #print(accepted_proteins)
+    print(generate_report(proteins))
+    #generated_report
 else:
     print("Invalid id or sequence")
