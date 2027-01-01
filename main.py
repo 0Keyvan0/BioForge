@@ -15,7 +15,7 @@ def parse_input(line1, line2):
     if not id.startswith(">") or id.replace(">", "") == "" or sequence == "":
         return None
       
-    id = id.replace(">", "")    
+    id = id[1:]
     parsed_data = {"id": id, "sequence": sequence}
     return parsed_data
 
