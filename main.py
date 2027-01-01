@@ -170,7 +170,7 @@ if data != None:
     #print(proteins)
     accepted_proteins = filter_and_annotate(proteins)
     #print(accepted_proteins)
-    print(generate_report(proteins))
+    print(generate_report(accepted_proteins))
     #generated_report
 else:
-    print("Invalid id or sequence")
+    print("Invalid FASTA input")
