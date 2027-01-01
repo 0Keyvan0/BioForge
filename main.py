@@ -15,7 +15,7 @@ def parse_input(line1, line2):
     if not id.startswith(">") or id.replace(">", "") == "" or sequence == "":
         return None
       
-    id = id[1:]
+    id = id.replace(">", "")    
     parsed_data = {"id": id, "sequence": sequence}
     return parsed_data
 
@@ -170,7 +170,7 @@ if data != None:
     #print(proteins)
     accepted_proteins = filter_and_annotate(proteins)
     #print(accepted_proteins)
-    print(generate_report(accepted_proteins))
+    print(generate_report(proteins))
     #generated_report
 else:
-    print("Invalid FASTA input")
+    print("Invalid id or sequence")
